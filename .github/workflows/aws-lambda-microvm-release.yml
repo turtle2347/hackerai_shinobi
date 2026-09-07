@@ -253,7 +253,7 @@ jobs:
           name: aws-lambda-microvm-image
           path: .artifacts/aws-lambda-microvm
       - name: Authenticate to regional AWS release role
-        uses: aws-actions/configure-aws-credentials@e6de054238d6b7531b4efff3b6587d9aade6a06c # v6.2.3
+        uses: aws-actions/configure-aws-credentials@cbe3b392738ccf3f987d68400dafcf4b0624a56c # v6.2.4
         with:
           aws-region: ${{ matrix.region }}
           role-to-assume: ${{ env.AWS_RELEASE_ROLE_ARN }}
@@ -277,7 +277,7 @@ jobs:
           exit "$status"
       - name: Refresh AWS credentials for regional image retry
         if: steps.publish_attempt_1.outputs.retry == 'true'
-        uses: aws-actions/configure-aws-credentials@e6de054238d6b7531b4efff3b6587d9aade6a06c # v6.2.3
+        uses: aws-actions/configure-aws-credentials@cbe3b392738ccf3f987d68400dafcf4b0624a56c # v6.2.4
         with:
           aws-region: ${{ matrix.region }}
           role-to-assume: ${{ env.AWS_RELEASE_ROLE_ARN }}
